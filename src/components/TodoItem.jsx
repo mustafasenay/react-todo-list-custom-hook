@@ -3,7 +3,6 @@ function TodoItem({ todo, onToggle, onDelete }){
     <>
       <div style={{
           display: 'flex',
-          alignItems: 'center',
           gap: '10px',
           padding: '8px',
           border: '1px solid #ddd',
@@ -15,23 +14,20 @@ function TodoItem({ todo, onToggle, onDelete }){
           type="checkbox"
           checked={todo.completed}
           onChange={() => onToggle(todo.id)}
+          style={{ cursor: 'pointer'}}
         />
         <span style={{
           textDecoration: todo.completed ? 'line-through' : 'none', 
           color: todo.completed ? '#888' : '#000'}}
-        >
-          {todo.text}
+        > 
+          <ul>
+            <li>{todo.text}</li>
+          </ul>
         </span>
-        <button 
+        <button
+          className="btn-small btn-danger"
           onClick={() => onDelete(todo.id)}
-          style={{
-            background: '#ff4444',
-            color: 'white',
-            border: 'none',
-            padding: '4px 12px',
-            borderRadius: '4px',
-            cursor: 'pointer'            
-          }}
+          style={{ cursor: 'pointer'}}
         >
           Sil
         </button>
